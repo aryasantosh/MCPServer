@@ -1,0 +1,77 @@
+{
+  "server": {
+    "name": "Local File System & Command MCP Server",
+    "version": "1.0.0",
+    "description": "Advanced MCP server for file operations, command execution, and project analysis"
+  },
+  "tools": {
+    "file_system": {
+      "read_file": {
+        "description": "Read file contents with encoding support",
+        "timeout": 10
+      },
+      "write_file": {
+        "description": "Write or append content to file",
+        "timeout": 10
+      },
+      "list_directory": {
+        "description": "List directory contents recursively",
+        "max_depth": 5
+      },
+      "delete_file": {
+        "description": "Delete file or directory",
+        "timeout": 10
+      },
+      "copy_file": {
+        "description": "Copy file or directory",
+        "timeout": 30
+      },
+      "move_file": {
+        "description": "Move or rename file/directory",
+        "timeout": 10
+      },
+      "get_file_info": {
+        "description": "Get detailed file/directory information",
+        "timeout": 5
+      },
+      "search_files": {
+        "description": "Search for files matching pattern",
+        "timeout": 30
+      }
+    },
+    "commands": {
+      "run_command": {
+        "description": "Execute shell command",
+        "default_timeout": 60,
+        "max_timeout": 300
+      },
+      "run_script": {
+        "description": "Execute Python or shell script",
+        "default_timeout": 60
+      }
+    },
+    "git": {
+      "git_status": {
+        "description": "Get repository status",
+        "timeout": 10
+      },
+      "git_log": {
+        "description": "Get commit history",
+        "timeout": 10
+      }
+    },
+    "project": {
+      "analyze_project": {
+        "description": "Analyze project structure",
+        "timeout": 30
+      }
+    }
+  },
+  "security": {
+    "enable_path_restrictions": false,
+    "allowed_paths": [],
+    "blocked_paths": [".git", "node_modules", ".env"],
+    "enable_command_restrictions": false,
+    "blocked_commands": ["rm -rf /", "sudo", "reboot"]
+  }
+}
